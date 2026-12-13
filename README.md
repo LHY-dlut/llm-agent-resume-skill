@@ -11,7 +11,7 @@
 
 以下是[合成案例](skills/llm-agent-resume/examples/internship-story.md)，演示如何从同一份材料提炼简历和面试开场。
 
-> **原始记录**　切换校区后，接口返回成功，显示的却是旧校区活动。我给查询缓存键加了校区。固定 20 组对话，改前答对 15 组，改后 19 组。请求总数从 22 次变成 29 次。还没上线。
+> **记录摘录**　离线测试中切换校区后，接口返回成功，显示的却是旧校区活动。为保留时间偏好，我没清空会话，只把校区加进查询缓存键。固定 20 组对话，校区和活动时间都对才算通过。改前通过 15 组，改后 19 组，请求总数从 22 次变成 29 次。还没上线。
 
 **简历要点**
 
@@ -19,7 +19,7 @@
 
 **面试开场**
 
-“我排查过一个接口一直成功、用户却看到错误校区的案例。当时有两个选择，清空整个会话，或者只改查询缓存键。我保留了用户选过的时间偏好。”
+“我在离线测试里碰到过一个问题。接口返回成功，查到的却是上一个校区的活动。当时我考虑过清空会话，但这样会丢掉已经选好的时间偏好，所以最后只改了查询缓存键。”
 
 **下一问**　多了 7 次请求，怎么判断这次改动值得上线？
 
@@ -27,6 +27,7 @@
 
 | 任务 | 可以直接这样问 |
 | --- | --- |
+| 优化整份简历 | 对照这份岗位描述，指出最该前置的经历、缺少项目支撑的技能和容易误读的数字，给出替换文案。 |
 | 写简历 | 面向应用算法岗，从这些笔记中选最能体现我判断力的一次改动，写两条要点。 |
 | 查证据 | 找出容易被追问的数字，逐句指出哪些有依据，哪些需要改写。 |
 | 写日报 | 只写给主管看的三句话，讲进展、风险和下一步。 |
@@ -89,6 +90,7 @@ $llm-agent-resume
 
 | 想解决的问题 | 模板或指南 | 看一个例子 |
 | --- | --- | --- |
+| 简历写得太泛，怎么改？ | [简历优化与审查](skills/llm-agent-resume/references/resume-review.md) | [同一份素材的三种写法](skills/llm-agent-resume/references/resume-review.md#同一份素材的三种写法) |
 | 今天的工作怎么留下来？ | [实习手记、日报与交接](skills/llm-agent-resume/templates/internship-log.md) | [从一次排查到面试](skills/llm-agent-resume/examples/internship-story.md) |
 | 哪些数字可以写？ | [项目素材与指标卡](skills/llm-agent-resume/templates/project-intake.md) · [评测口径](skills/llm-agent-resume/references/evidence-and-metrics.md) | [RAG 拒答率改写](skills/llm-agent-resume/examples/rag-before-after.md) |
 | 复杂项目怎样取舍？ | [项目简介与五段式模板](skills/llm-agent-resume/templates/resume-project.md) · [选型与追问](skills/llm-agent-resume/references/decisions-and-interviews.md) | [GRPO 后训练对照](skills/llm-agent-resume/examples/post-training-before-after.md) |

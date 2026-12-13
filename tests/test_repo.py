@@ -23,7 +23,7 @@ EXAMPLES = {SKILL / "examples" / name for name in (
     "internship-story.md", "rag-before-after.md", "post-training-before-after.md",
 )}
 REFERENCES = {SKILL / "references" / name for name in (
-    "sources.md", "evidence-and-metrics.md", "decisions-and-interviews.md",
+    "sources.md", "evidence-and-metrics.md", "decisions-and-interviews.md", "resume-review.md",
 )}
 DEMO = SKILL / "examples/demo-metrics.json"
 TRAINING = SKILL / "examples/post-training-before-after.md"
@@ -159,7 +159,7 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(sum(line.startswith("- ") for line in snippet.splitlines()), 4)
 
     def test_readme_links_directly_to_examples_templates_and_prompt(self) -> None:
-        self.assertFalse((TEMPLATES | EXAMPLES | {OUTPUT}) - local_targets(README))
+        self.assertFalse((TEMPLATES | EXAMPLES | {OUTPUT, SKILL / "references/resume-review.md"}) - local_targets(README))
 
     def test_readme_does_not_duplicate_examples_or_template(self) -> None:
         readme = " ".join(read(README).split())
@@ -211,7 +211,7 @@ class RepositoryTests(unittest.TestCase):
     def test_behavior_cases_are_complete_and_independent(self) -> None:
         text = read(ROOT / "tests/behavior-cases.md")
         cases = re.split(r"^## (?=B\d+ )", text, flags=re.MULTILINE)[1:]
-        self.assertGreaterEqual(len(cases), 32)
+        self.assertGreaterEqual(len(cases), 38)
         prompts = set()
         for number, case in enumerate(cases, 1):
             title, _, body = case.partition("\n")
