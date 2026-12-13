@@ -1,4 +1,4 @@
 interface:
-  display_name: "LLM / Agent 项目简历"
-  short_description: "将 RAG、Agent 与后训练项目材料整理为有证据、可追问的中文简历简介"
-  default_prompt: "使用 $llm-agent-resume，根据当前项目已有材料生成中文简历项目介绍，以实测指标量化成果并说明延迟/成本取舍，将事实核对备注单列。"
+  display_name: "LLM / Agent 简历与面试"
+  short_description: "从实习和项目记录中提炼个人贡献、量化结果和能讲清楚的技术决策"
+  default_prompt: "使用 $llm-agent-resume，从我的项目记录里选一个与岗位相关的技术决定，写成简历要点，并给出最值得准备的面试追问。"
